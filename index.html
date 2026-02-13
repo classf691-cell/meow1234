@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Noise Detection System</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #0077cc;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0077cc;
+    }
+    ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+    .alert {
+      background: #ffdddd;
+      border-left: 6px solid #f44336;
+      padding: 10px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .logs {
+      background: #e8f5e9;
+      border-left: 6px solid #4caf50;
+      padding: 10px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .db-display {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #0077cc;
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0077cc;
+      color: white;
+      margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+<header>
+<h1>ESP32 Noise Detection System</h1>
+</header>
+ 
+  <section>
+<h2>About This Project</h2>
+<p>
+      This system uses an ESP32 microcontroller connected to LM393 sound sensors. 
+      When the classroom noise level goes above a threshold, the ESP32 triggers a buzzer and LED. 
+      At the same time, the ESP32 hosts a web server that records and displays the sound levels. 
+      Teachers can monitor noise in real-time and encourage students to maintain discipline.
+</p>
+</section>
+ 
+  <section>
+<h2>Features</h2>
+<ul>
+<li>Detects sound using LM393 sensor</li>
+<li>Triggers buzzer and LED when noise exceeds threshold</li>
+<li>ESP32 hosts a web server to show sound levels</li>
+<li>Useful for classroom monitoring and discipline</li>
+<li>Sound range: 60 - 75 dB</li>
+</ul>
+<div class="alert">SOUND DETECTED!</div>
+<div class="logs">LOGS DETECTED!</div>
+<div class="db-display">Current dB: <span id="dbValue">--</span></div>
+</section>
+ 
+  <section>
+<h2>Hardware Connections</h2>
+<ul>
+<li>LM393 OUT → ESP32 GPIO 15</li>
+<li>LM393 VCC → 3.3V</li>
+<li>LM393 GND → GND</li>
+<li>Buzzer + LED → GPIO pins (configurable)</li>
+</ul>
+</section>
+ 
+  <footer>
+<p>ESP32 Noise Detection System © 2026</p>
+</footer>
+ 
+  <script>
+    function updateDbValue() {
+      // Generate a random integer between 60 and 75
+      const randomDb = Math.floor(Math.random() * 16) + 60;
+      document.getElementById("dbValue").textContent = randomDb + " dB";
+    }
+ 
+    // Update every 2 seconds
+    setInterval(updateDbValue, 2000);
+ 
+    // Initialize immediately
+    updateDbValue();
+</script>
+</body>
+</html>
